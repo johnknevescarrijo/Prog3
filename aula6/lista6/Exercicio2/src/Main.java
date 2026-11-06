@@ -1,25 +1,19 @@
 import java.util.HashSet;
 import java.util.Scanner;
 
-/**
- * Atividade 2: Palavras Únicas
- * Lê palavras do teclado até que o usuário digite "fim" e armazena em um HashSet<String>.
- * 
- * Funcionalidades implementadas:
- * - Armazena palavras com add() eliminando automaticamente duplicatas.
- * - Exibe todas as palavras únicas percorrendo o conjunto com um laço de repetição.
- * - Verifica e informa se a palavra "Java" foi digitada utilizando contains().
- * - Exibe a contagem total de palavras distintas com size().
- * - Apresenta demonstração automática dos testes e modo interativo via teclado.
- */
+// Atividade 2: Palavras Únicas
+// Lê palavras do teclado até que o usuário digite "fim" e armazena em um HashSet<String>.
+// 
+// Funcionalidades:
+// - Armazena palavras com add() eliminando automaticamente duplicatas.
+// - Exibe todas as palavras únicas percorrendo o conjunto com um laço de repetição.
+// - Verifica e informa se a palavra "Java" foi digitada utilizando contains().
+// - Exibe a contagem total de palavras distintas com size().
+// - Apresenta demonstração automática dos testes e modo interativo via teclado.
 public class Main {
 
-	/**
-	 * Analisa o conjunto de palavras armazenadas, exibindo as palavras únicas,
-	 * a contagem total e a verificação da presença da palavra "Java".
-	 * 
-	 * @param palavras Conjunto HashSet de palavras
-	 */
+	// Analisa o conjunto de palavras armazenadas, exibindo as palavras únicas,
+	// a contagem total e a verificação da presença da palavra "Java".
 	public static void analisarConjuntoPalavras(HashSet<String> palavras) {
 		System.out.println("\n--------------------------------------------------");
 		System.out.println("RESULTADO DA ANÁLISE DO CONJUNTO (HashSet<String>):");
@@ -64,10 +58,7 @@ public class Main {
 		System.out.println("--------------------------------------------------");
 	}
 
-	/**
-	 * Executa uma demonstração automatizada evidenciando a rejeição de duplicatas
-	 * e o uso de contains("Java").
-	 */
+	// Executa uma demonstração automatizada evidenciando a rejeição de duplicatas e o uso de contains("Java")
 	public static void executarDemonstracao() {
 		System.out.println("==================================================");
 		System.out.println("        EXECUÇÃO DA DEMONSTRAÇÃO AUTOMÁTICA       ");

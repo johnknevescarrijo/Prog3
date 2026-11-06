@@ -1,28 +1,19 @@
 import java.util.HashSet;
 import java.util.Scanner;
 
-/**
- * Atividade 5: Cadastro de Participantes sem Duplicatas
- * Registra participantes de um evento utilizando HashSet<String>.
- * 
- * Funcionalidades implementadas:
- * - Permite inserir nomes até que o usuário digite "fim".
- * - Trata e evidencia o comportamento do conjunto quando um nome é informado mais de uma vez
- *   (o método add() retorna false e rejeita a duplicação).
- * - Exibe todos os participantes únicos cadastrados.
- * - Informa a quantidade exata de participantes distintos com size().
- * - Permite consultar o nome de um participante e verifica se ele está inscrito com contains().
- * - Contém demonstração automatizada e modo interativo via teclado.
- */
+// Atividade 5: Cadastro de Participantes sem Duplicatas
+// Registra participantes de um evento utilizando HashSet<String>.
+// 
+// Funcionalidades:
+// - Permite inserir nomes até que o usuário digite "fim".
+// - Trata e evidencia o comportamento do conjunto quando um nome é informado mais de uma vez.
+// - Exibe todos os participantes únicos cadastrados.
+// - Informa a quantidade exata de participantes distintos com size().
+// - Permite consultar o nome de um participante e verifica se ele está inscrito com contains().
+// - Contém demonstração automatizada e modo interativo via teclado.
 public class Main {
 
-	/**
-	 * Tenta cadastrar um participante no conjunto, tratando duplicatas.
-	 * 
-	 * @param participantes Conjunto HashSet de participantes
-	 * @param nome Nome do participante
-	 * @return true se foi cadastrado com sucesso, false se já existia
-	 */
+	// Tenta cadastrar um participante no conjunto, tratando duplicatas
 	public static boolean cadastrarParticipante(HashSet<String> participantes, String nome) {
 		if (nome == null || nome.trim().isEmpty()) {
 			System.out.println("  [AVISO] Nome não pode ser vazio.");
@@ -41,11 +32,7 @@ public class Main {
 		return adicionado;
 	}
 
-	/**
-	 * Exibe todos os participantes únicos e a quantidade total registrada.
-	 * 
-	 * @param participantes Conjunto HashSet de participantes
-	 */
+	// Exibe todos os participantes únicos e a quantidade total registrada
 	public static void exibirParticipantes(HashSet<String> participantes) {
 		System.out.println("\n--------------------------------------------------");
 		System.out.println("LISTA DE PARTICIPANTES INSCRITOS NO EVENTO:");
@@ -63,12 +50,7 @@ public class Main {
 		System.out.println("--------------------------------------------------");
 	}
 
-	/**
-	 * Verifica se um determinado participante está inscrito no evento utilizando contains().
-	 * 
-	 * @param participantes Conjunto HashSet de participantes
-	 * @param nome Nome a ser consultado
-	 */
+	// Verifica se um determinado participante está inscrito no evento utilizando contains()
 	public static void verificarInscricao(HashSet<String> participantes, String nome) {
 		System.out.println("-> Verificando inscrição de: \"" + nome + "\"");
 		if (nome == null || nome.trim().isEmpty()) {
@@ -84,10 +66,7 @@ public class Main {
 		}
 	}
 
-	/**
-	 * Executa testes automatizados demonstrando a inserção com duplicatas,
-	 * contagem de distintos e verificação de inscrição.
-	 */
+	// Executa testes automatizados demonstrando a inserção com duplicatas, contagem e verificação
 	public static void executarDemonstracao() {
 		System.out.println("==================================================");
 		System.out.println("        EXECUÇÃO DA DEMONSTRAÇÃO AUTOMÁTICA       ");

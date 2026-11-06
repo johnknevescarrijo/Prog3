@@ -5,30 +5,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-/**
- * Atividade 7: Desafio Integrador — Registro de Notas
- * Sistema de notas utilizando Generics e as interfaces Map e List,
- * com implementações concretas HashMap e ArrayList: Map<String, List<Double>>.
- * 
- * Funcionalidades implementadas:
- * - Cadastrar alunos e suas notas, permitindo acumular múltiplas notas por aluno.
- * - Calcular e exibir a média aritmética de cada aluno.
- * - Listar todos os alunos cadastrados com suas respectivas notas e médias calculadas.
- * - Consultar aluno pelo nome exibindo dados ou informando quando não existir.
- * - Remover aluno pelo nome e exibir a listagem atualizada.
- * - Bateria de testes automatizados e menu interativo completo.
- */
+// Atividade 7: Desafio Integrador — Registro de Notas
+// Sistema de notas utilizando Generics e as interfaces Map e List,
+// com implementações concretas HashMap e ArrayList: Map<String, List<Double>>.
+// 
+// Funcionalidades:
+// - Cadastrar alunos e suas notas, permitindo acumular múltiplas notas por aluno.
+// - Calcular e exibir a média aritmética de cada aluno.
+// - Listar todos os alunos cadastrados com suas respectivas notas e médias calculadas.
+// - Consultar aluno pelo nome exibindo dados ou informando quando não existir.
+// - Remover aluno pelo nome e exibir a listagem atualizada.
+// - Bateria de testes automatizados e menu interativo completo.
 public class Main {
 
-	/**
-	 * Cadastra uma nota para determinado aluno. Caso o aluno ainda não esteja registrado,
-	 * inicializa uma nova lista ArrayList<Double>.
-	 * 
-	 * @param registro Mapa com nomes e listas de notas
-	 * @param nome Nome do aluno
-	 * @param nota Nota obtida (entre 0.0 e 10.0)
-	 * @return true se a nota for válida e registrada, false caso contrário
-	 */
+	// Cadastra uma nota para determinado aluno. Se o aluno não existir, inicializa a lista
 	public static boolean adicionarNota(Map<String, List<Double>> registro, String nome, double nota) {
 		if (nome == null || nome.trim().isEmpty()) {
 			System.out.println("  [ERRO] O nome do aluno não pode ser vazio.");
@@ -52,25 +42,14 @@ public class Main {
 		return true;
 	}
 
-	/**
-	 * Cadastra múltiplas notas de uma única vez para um aluno.
-	 * 
-	 * @param registro Mapa de notas
-	 * @param nome Nome do aluno
-	 * @param notas Vetor de notas
-	 */
+	// Cadastra múltiplas notas de uma única vez para um aluno
 	public static void cadastrarAlunoComNotas(Map<String, List<Double>> registro, String nome, double... notas) {
 		for (double n : notas) {
 			adicionarNota(registro, nome, n);
 		}
 	}
 
-	/**
-	 * Calcula a média aritmética a partir de uma lista de notas.
-	 * 
-	 * @param notas Lista de notas do aluno
-	 * @return Valor da média ou 0.0 se a lista estiver vazia
-	 */
+	// Calcula a média aritmética a partir de uma lista de notas
 	public static double calcularMedia(List<Double> notas) {
 		if (notas == null || notas.isEmpty()) {
 			return 0.0;
@@ -82,12 +61,7 @@ public class Main {
 		return soma / notas.size();
 	}
 
-	/**
-	 * Consulta as notas e a média de um aluno pelo nome.
-	 * 
-	 * @param registro Mapa de notas
-	 * @param nome Nome do aluno a consultar
-	 */
+	// Consulta as notas e a média de um aluno pelo nome
 	public static void consultarAluno(Map<String, List<Double>> registro, String nome) {
 		System.out.println("-> Consultando aluno(a): \"" + nome + "\"");
 		if (nome == null || nome.trim().isEmpty()) {
@@ -111,12 +85,7 @@ public class Main {
 		}
 	}
 
-	/**
-	 * Remove um aluno e todas as suas notas do registro, exibindo o mapa atualizado.
-	 * 
-	 * @param registro Mapa de notas
-	 * @param nome Nome do aluno a ser removido
-	 */
+	// Remove um aluno e todas as suas notas do registro, exibindo o mapa atualizado
 	public static boolean removerAluno(Map<String, List<Double>> registro, String nome) {
 		System.out.println("-> Solicitada remoção do(a) aluno(a): \"" + nome + "\"");
 		if (nome == null || nome.trim().isEmpty()) {
@@ -137,11 +106,7 @@ public class Main {
 		return true;
 	}
 
-	/**
-	 * Lista todos os alunos cadastrados com suas respectivas notas e médias calculadas.
-	 * 
-	 * @param registro Mapa de notas
-	 */
+	// Lista todos os alunos cadastrados com suas respectivas notas e médias calculadas
 	public static void listarAlunosEMedias(Map<String, List<Double>> registro) {
 		System.out.println("\n================= BOLETIM DE NOTAS E MÉDIAS =================");
 		System.out.println("Total de alunos cadastrados: " + registro.size());
@@ -165,9 +130,7 @@ public class Main {
 		System.out.println("=============================================================\n");
 	}
 
-	/**
-	 * Formata a lista de notas para exibição elegante.
-	 */
+	// Formata a lista de notas para exibição elegante
 	private static String formatarNotas(List<Double> notas) {
 		if (notas.isEmpty()) {
 			return "Sem notas";
@@ -182,10 +145,7 @@ public class Main {
 		return sb.toString();
 	}
 
-	/**
-	 * Executa testes automatizados demonstrando cadastro com múltiplas notas,
-	 * cálculo de médias, consultas válidas e inválidas, e remoção de alunos.
-	 */
+	// Executa testes automatizados demonstrando cadastro, médias, consultas e remoções
 	public static void executarDemonstracao() {
 		System.out.println("==================================================");
 		System.out.println("        EXECUÇÃO DA DEMONSTRAÇÃO AUTOMÁTICA       ");

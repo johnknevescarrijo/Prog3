@@ -3,26 +3,18 @@ import java.util.InputMismatchException;
 import java.util.Map;
 import java.util.Scanner;
 
-/**
- * Atividade 3: Cadastro e Consulta de Pessoas
- * Utiliza um HashMap<String, Integer> para armazenar nomes (chave) e idades (valor).
- * 
- * Funcionalidades implementadas:
- * - Cadastra pelo menos cinco pessoas utilizando put().
- * - Consulta a idade de uma pessoa pelo nome com containsKey() e get().
- * - Informa de forma clara quando o nome consultado não está cadastrado.
- * - Remove uma pessoa pelo nome com remove() e exibe o mapa atualizado.
- * - Inclui demonstração automática completa e modo interativo via menu.
- */
+// Atividade 3: Cadastro e Consulta de Pessoas
+// Utiliza um HashMap<String, Integer> para armazenar nomes (chave) e idades (valor).
+// 
+// Funcionalidades:
+// - Cadastra pelo menos cinco pessoas utilizando put().
+// - Consulta a idade de uma pessoa pelo nome com containsKey() e get().
+// - Informa de forma clara quando o nome consultado não está cadastrado.
+// - Remove uma pessoa pelo nome com remove() e exibe o mapa atualizado.
+// - Inclui demonstração automática completa e modo interativo via menu.
 public class Main {
 
-	/**
-	 * Cadastra ou atualiza uma pessoa no mapa.
-	 * 
-	 * @param mapa Mapa de nomes e idades
-	 * @param nome Nome da pessoa
-	 * @param idade Idade da pessoa
-	 */
+	// Cadastra ou atualiza uma pessoa no mapa
 	public static void cadastrarPessoa(HashMap<String, Integer> mapa, String nome, int idade) {
 		boolean jaExistia = mapa.containsKey(nome);
 		mapa.put(nome, idade);
@@ -33,12 +25,7 @@ public class Main {
 		}
 	}
 
-	/**
-	 * Consulta a idade de uma pessoa utilizando containsKey() e get().
-	 * 
-	 * @param mapa Mapa de nomes e idades
-	 * @param nome Nome a ser consultado
-	 */
+	// Consulta a idade de uma pessoa utilizando containsKey() e get()
 	public static void consultarPessoa(HashMap<String, Integer> mapa, String nome) {
 		System.out.println("-> Consultando: \"" + nome + "\"");
 		if (mapa.containsKey(nome)) {
@@ -49,12 +36,7 @@ public class Main {
 		}
 	}
 
-	/**
-	 * Remove uma pessoa do mapa utilizando remove() e exibe o mapa atualizado.
-	 * 
-	 * @param mapa Mapa de nomes e idades
-	 * @param nome Nome da pessoa a ser removida
-	 */
+	// Remove uma pessoa do mapa utilizando remove() e exibe o mapa atualizado
 	public static void removerPessoa(HashMap<String, Integer> mapa, String nome) {
 		System.out.println("-> Tentando remover: \"" + nome + "\"");
 		if (mapa.containsKey(nome)) {
@@ -66,11 +48,7 @@ public class Main {
 		}
 	}
 
-	/**
-	 * Exibe todas as pessoas e idades presentes no mapa.
-	 * 
-	 * @param mapa Mapa de nomes e idades
-	 */
+	// Exibe todas as pessoas e idades presentes no mapa
 	public static void exibirMapa(HashMap<String, Integer> mapa) {
 		System.out.println("\n--- MAPA ATUAL DE PESSOAS CADASTRADAS (Total: " + mapa.size() + ") ---");
 		if (mapa.isEmpty()) {
@@ -84,9 +62,7 @@ public class Main {
 		System.out.println("-----------------------------------------------------------\n");
 	}
 
-	/**
-	 * Executa testes automatizados demonstrando todas as exigências do enunciado.
-	 */
+	// Executa testes automatizados demonstrando todas as exigências do enunciado
 	public static void executarDemonstracao() {
 		System.out.println("==================================================");
 		System.out.println("        EXECUÇÃO DA DEMONSTRAÇÃO AUTOMÁTICA       ");

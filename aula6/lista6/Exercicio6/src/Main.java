@@ -3,28 +3,20 @@ import java.util.InputMismatchException;
 import java.util.Map;
 import java.util.Scanner;
 
-/**
- * Atividade 6: Controle de Estoque
- * Sistema de gerenciamento de estoque utilizando HashMap<String, Integer>,
- * onde a chave é o nome do produto e o valor é a quantidade disponível em estoque.
- * 
- * Funcionalidades implementadas:
- * - Cadastrar produto e sua quantidade inicial com put().
- * - Consultar a quantidade de um produto tratando produtos inexistentes com containsKey() e get().
- * - Atualizar a quantidade de um produto cadastrado.
- * - Remover produto do estoque tratando o caso de produto não cadastrado com remove().
- * - Exibir todos os produtos cadastrados e suas quantidades.
- * - Apresenta bateria completa de testes automatizados e menu interativo.
- */
+// Atividade 6: Controle de Estoque
+// Sistema de gerenciamento de estoque utilizando HashMap<String, Integer>,
+// onde a chave é o nome do produto e o valor é a quantidade disponível em estoque.
+// 
+// Funcionalidades:
+// - Cadastrar produto e sua quantidade inicial com put().
+// - Consultar a quantidade de um produto tratando produtos inexistentes com containsKey() e get().
+// - Atualizar a quantidade de um produto cadastrado.
+// - Remover produto do estoque tratando o caso de produto não cadastrado com remove().
+// - Exibir todos os produtos cadastrados e suas quantidades.
+// - Apresenta bateria completa de testes automatizados e menu interativo.
 public class Main {
 
-	/**
-	 * Cadastra um novo produto com sua quantidade no estoque.
-	 * 
-	 * @param estoque Mapa do estoque
-	 * @param nome Nome do produto
-	 * @param quantidade Quantidade inicial
-	 */
+	// Cadastra um novo produto com sua quantidade no estoque
 	public static boolean cadastrarProduto(HashMap<String, Integer> estoque, String nome, int quantidade) {
 		if (nome == null || nome.trim().isEmpty()) {
 			System.out.println("  [ERRO] O nome do produto não pode ser vazio.");
@@ -48,13 +40,7 @@ public class Main {
 		return true;
 	}
 
-	/**
-	 * Consulta a quantidade disponível de um produto no estoque.
-	 * Trata adequadamente o caso de produto inexistente.
-	 * 
-	 * @param estoque Mapa do estoque
-	 * @param nome Nome do produto a consultar
-	 */
+	// Consulta a quantidade disponível de um produto no estoque, tratando produtos inexistentes
 	public static void consultarQuantidade(HashMap<String, Integer> estoque, String nome) {
 		System.out.println("-> Consultando produto: \"" + nome + "\"");
 		if (nome == null || nome.trim().isEmpty()) {
@@ -71,13 +57,7 @@ public class Main {
 		}
 	}
 
-	/**
-	 * Atualiza a quantidade de um produto previamente cadastrado no estoque.
-	 * 
-	 * @param estoque Mapa do estoque
-	 * @param nome Nome do produto
-	 * @param novaQuantidade Nova quantidade a ser definida
-	 */
+	// Atualiza a quantidade de um produto previamente cadastrado no estoque
 	public static boolean atualizarQuantidade(HashMap<String, Integer> estoque, String nome, int novaQuantidade) {
 		System.out.printf("-> Atualizando quantidade de \"%s\" para %d:\n", nome, novaQuantidade);
 		if (nome == null || nome.trim().isEmpty()) {
@@ -101,12 +81,7 @@ public class Main {
 		return true;
 	}
 
-	/**
-	 * Remove um produto do estoque tratando o caso de produto inexistente.
-	 * 
-	 * @param estoque Mapa do estoque
-	 * @param nome Nome do produto a ser removido
-	 */
+	// Remove um produto do estoque tratando o caso de produto inexistente
 	public static boolean removerProduto(HashMap<String, Integer> estoque, String nome) {
 		System.out.println("-> Solicitada remoção do produto: \"" + nome + "\"");
 		if (nome == null || nome.trim().isEmpty()) {
@@ -125,11 +100,7 @@ public class Main {
 		return true;
 	}
 
-	/**
-	 * Exibe todos os produtos cadastrados e suas respectivas quantidades em estoque.
-	 * 
-	 * @param estoque Mapa do estoque
-	 */
+	// Exibe todos os produtos cadastrados e suas respectivas quantidades em estoque
 	public static void exibirEstoque(HashMap<String, Integer> estoque) {
 		System.out.println("\n================ RELATÓRIO ATUAL DO ESTOQUE ================");
 		System.out.println("Total de tipos de produtos cadastrados: " + estoque.size());
@@ -148,10 +119,7 @@ public class Main {
 		System.out.println("=============================================================\n");
 	}
 
-	/**
-	 * Executa testes automatizados demonstrando cadastro, consulta, atualização,
-	 * remoção e tratamento de exceções/itens inexistentes.
-	 */
+	// Executa testes automatizados demonstrando operações do estoque
 	public static void executarDemonstracao() {
 		System.out.println("==================================================");
 		System.out.println("        EXECUÇÃO DA DEMONSTRAÇÃO AUTOMÁTICA       ");

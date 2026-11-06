@@ -2,24 +2,18 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-/**
- * Atividade 1: Lista de Números
- * Utiliza um ArrayList<Integer> para armazenar 10 números inteiros digitados pelo usuário.
- * 
- * Funcionalidades implementadas:
- * - Exibe todos os números cadastrados com laço de repetição.
- * - Calcula e apresenta a soma e a média aritmética dos valores.
- * - Remove todos os números pares utilizando o método removeIf() e exibe a lista atualizada.
- * - Inclui demonstração automática e modo interativo via teclado.
- */
+// Atividade 1: Lista de Números
+// Utiliza um ArrayList<Integer> para armazenar 10 números inteiros digitados pelo usuário.
+// 
+// Funcionalidades:
+// - Exibe todos os números cadastrados com laço de repetição.
+// - Calcula e apresenta a soma e a média aritmética dos valores.
+// - Remove todos os números pares utilizando o método removeIf() e exibe a lista atualizada.
+// - Inclui demonstração automática e modo interativo via teclado.
 public class Main {
 
-	/**
-	 * Processa a lista de números inteiros: exibe elementos, calcula soma/média,
-	 * remove pares via removeIf() e exibe a lista resultante.
-	 * 
-	 * @param listaOriginal Lista de números inteiros a ser processada
-	 */
+	// Processa a lista de números inteiros: exibe elementos, calcula soma/média,
+	// remove pares via removeIf() e exibe a lista resultante.
 	public static void processarLista(ArrayList<Integer> listaOriginal) {
 		// Cria cópia de trabalho para não perder a lista inicial
 		ArrayList<Integer> numeros = new ArrayList<>(listaOriginal);
@@ -65,9 +59,7 @@ public class Main {
 		System.out.println("--------------------------------------------------");
 	}
 
-	/**
-	 * Executa uma demonstração com 10 valores inteiros pré-definidos para validação rápida.
-	 */
+	// Executa uma demonstração com 10 valores inteiros pré-definidos para validação rápida
 	public static void executarDemonstracao() {
 		System.out.println("==================================================");
 		System.out.println("        EXECUÇÃO DA DEMONSTRAÇÃO AUTOMÁTICA       ");
