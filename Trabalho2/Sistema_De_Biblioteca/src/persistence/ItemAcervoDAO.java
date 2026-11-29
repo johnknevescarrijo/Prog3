@@ -104,8 +104,7 @@ public class ItemAcervoDAO {
 				}
 			}
 			if (item != null) {
-				Map<String, Usuario> usuariosPorCpf = carregarMapaUsuarios();
-				carregarFilaDeEspera(conn, item, usuariosPorCpf);
+				carregarFilaDeEspera(conn, item);
 			}
 			return item;
 		} catch (SQLException e) {
@@ -128,10 +127,7 @@ public class ItemAcervoDAO {
 				lista.add(construirItem(rs));
 			}
 			if (!lista.isEmpty()) {
-				Map<String, Usuario> usuariosPorCpf = carregarMapaUsuarios();
-				for (ItemAcervo item : lista) {
-					carregarFilaDeEspera(conn, item, usuariosPorCpf);
-				}
+				carregarFilasDeEspera(conn, lista);
 			}
 			return lista;
 		} catch (SQLException e) {
@@ -175,28 +171,42 @@ public class ItemAcervoDAO {
 		}
 	}
 
-	private Map<String, Usuario> carregarMapaUsuarios() throws PersistenciaException {
-		UsuarioDAO usuarioDAO = new UsuarioDAO();
-		List<Usuario> todos = usuarioDAO.listarTodos();
-		Map<String, Usuario> mapa = new HashMap<String, Usuario>();
-		for (Usuario u : todos) {
-			mapa.put(u.getCpf(), u);
-		}
-		return mapa;
-	}
-
-	private void carregarFilaDeEspera(Connection conn, ItemAcervo item, Map<String, Usuario> usuariosPorCpf)
-			throws SQLException {
-		String sql = "SELECT cpf_usuario FROM reservas WHERE codigo_item = ? ORDER BY id ASC";
+	private void carregarFilaDeEspera(Connection conn, ItemAcervo item)
+			throws SQLException, ValidacaoException, PersistenciaException {
+		String sql = "SELECT u.cpf, u.tipo, u.nome, u.email, u.multas_pendentes, u.matricula, u.curso, "
+				+ "u.registro_funcional, u.departamento, u.documento, u.telefone "
+				+ "FROM reservas r "
+				+ "INNER JOIN usuarios u ON r.cpf_usuario = u.cpf "
+				+ "WHERE r.codigo_item = ? ORDER BY r.id ASC";
 		try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, item.getCodigo());
 			try (ResultSet rs = stmt.executeQuery()) {
 				while (rs.next()) {
-					String cpf = rs.getString("cpf_usuario");
-					Usuario usuario = usuariosPorCpf.get(cpf);
-					if (usuario != null) {
-						item.adicionarReserva(usuario);
-					}
+					item.adicionarReserva(UsuarioDAO.construirUsuario(rs));
+				}
+			}
+		}
+	}
+
+	private void carregarFilasDeEspera(Connection conn, List<ItemAcervo> itens)
+			throws SQLException, ValidacaoException, PersistenciaException {
+		Map<String, ItemAcervo> itensPorCodigo = new HashMap<String, ItemAcervo>();
+		for (ItemAcervo item : itens) {
+			itensPorCodigo.put(item.getCodigo(), item);
+		}
+
+		String sql = "SELECT r.codigo_item, u.cpf, u.tipo, u.nome, u.email, u.multas_pendentes, "
+				+ "u.matricula, u.curso, u.registro_funcional, u.departamento, u.documento, u.telefone "
+				+ "FROM reservas r "
+				+ "INNER JOIN usuarios u ON r.cpf_usuario = u.cpf "
+				+ "ORDER BY r.id ASC";
+		try (PreparedStatement stmt = conn.prepareStatement(sql);
+				ResultSet rs = stmt.executeQuery()) {
+			while (rs.next()) {
+				String codigoItem = rs.getString("codigo_item");
+				ItemAcervo item = itensPorCodigo.get(codigoItem);
+				if (item != null) {
+					item.adicionarReserva(UsuarioDAO.construirUsuario(rs));
 				}
 			}
 		}
