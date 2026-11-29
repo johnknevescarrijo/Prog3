@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -584,5 +585,44 @@ public class Biblioteca {
 		return this.acervo.stream()
 				.sorted(Comparator.comparingInt(this::obterContagemItem).reversed())
 				.collect(Collectors.toList());
+	}
+
+	public Map<String, Long> estatisticaEmprestimosPorMes() {
+		Map<String, Long> agrupado = this.emprestimos.stream()
+				.filter(emp -> emp.getDataEmprestimo() != null && emp.getDataEmprestimo().length() == 10)
+				.collect(Collectors.groupingBy(
+						emp -> emp.getDataEmprestimo().substring(3),
+						Collectors.counting()));
+
+		return agrupado.entrySet().stream()
+				.sorted(Comparator.comparingInt(entry -> chaveMesParaOrdenacao(entry.getKey())))
+				.collect(Collectors.toMap(
+						Map.Entry::getKey,
+						Map.Entry::getValue,
+						(a, b) -> a,
+						LinkedHashMap::new));
+	}
+
+	private int chaveMesParaOrdenacao(String mesAno) {
+		int mes = Integer.parseInt(mesAno.substring(0, 2));
+		int ano = Integer.parseInt(mesAno.substring(3, 7));
+		return ano * 100 + mes;
+	}
+
+	public Map<String, Long> estatisticaCategoriasMaisProcuradas() {
+		Map<String, Long> agrupado = this.emprestimos.stream()
+				.filter(emp -> emp.getItem() != null && emp.getItem().getCategoria() != null)
+				.collect(Collectors.groupingBy(
+						emp -> emp.getItem().getCategoria(),
+						Collectors.counting()));
+
+		return agrupado.entrySet().stream()
+				.sorted(Map.Entry.<String, Long>comparingByValue(Comparator.reverseOrder())
+						.thenComparing(Map.Entry.comparingByKey(String.CASE_INSENSITIVE_ORDER)))
+				.collect(Collectors.toMap(
+						Map.Entry::getKey,
+						Map.Entry::getValue,
+						(a, b) -> a,
+						LinkedHashMap::new));
 	}
 }
