@@ -67,6 +67,10 @@ public abstract class ItemAcervo implements Pesquisavel {
 		return filaDeEspera.remove(usuario);
 	}
 
+	public List<Usuario> getFilaDeEspera() {
+		return new LinkedList<Usuario>(filaDeEspera);
+	}
+
 	public String getCodigo() {
 		return codigo;
 	}
