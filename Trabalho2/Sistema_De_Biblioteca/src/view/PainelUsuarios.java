@@ -27,6 +27,7 @@ import javax.swing.table.TableRowSorter;
 
 import exception.BibliotecaException;
 import model.Aluno;
+import model.Operador;
 import model.Professor;
 import model.Usuario;
 import model.Visitante;
@@ -41,6 +42,7 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 	private static final String TIPO_VISITANTE = "Visitante";
 
 	private Biblioteca biblioteca;
+	private Operador operadorLogado;
 
 	private JComboBox<String> cbTipo;
 	private JTextField txtCpf;
@@ -204,6 +206,19 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 		add(painelCentral, BorderLayout.CENTER);
 	}
 
+	public void setOperadorLogado(Operador operadorLogado) {
+		this.operadorLogado = operadorLogado;
+		atualizarPermissoes();
+	}
+
+	private boolean podeExcluir() {
+		return operadorLogado == null || operadorLogado.isAdministrador();
+	}
+
+	private void atualizarPermissoes() {
+		btnExcluir.setEnabled(podeExcluir());
+	}
+
 	public void atualizarDados() {
 		carregarTabela(biblioteca.listarUsuarios());
 	}
@@ -287,6 +302,12 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 	}
 
 	private void excluirSelecionado() {
+		if (!podeExcluir()) {
+			JOptionPane.showMessageDialog(this,
+					"Acesso negado: apenas Administradores podem excluir usuários.",
+					"Permissão Insuficiente", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
 		String cpf = obterCpfSelecionadoOuCampo();
 		if (cpf == null || cpf.trim().isEmpty()) {
 			JOptionPane.showMessageDialog(this, "Selecione um usuário na tabela ou informe o CPF.",

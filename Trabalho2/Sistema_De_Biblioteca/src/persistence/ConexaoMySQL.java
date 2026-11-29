@@ -120,11 +120,19 @@ public class ConexaoMySQL {
 				+ "CONSTRAINT fk_emp_item FOREIGN KEY (codigo_item) REFERENCES itens_acervo(codigo)"
 				+ ")";
 
+		String sqlOperadores = "CREATE TABLE IF NOT EXISTS operadores ("
+				+ "login VARCHAR(50) PRIMARY KEY, "
+				+ "nome VARCHAR(150) NOT NULL, "
+				+ "senha_hash VARCHAR(64) NOT NULL, "
+				+ "perfil VARCHAR(20) NOT NULL"
+				+ ")";
+
 		try (Connection conn = obterConexao(); Statement stmt = conn.createStatement()) {
 			stmt.executeUpdate(sqlItens);
 			stmt.executeUpdate(sqlUsuarios);
 			stmt.executeUpdate(sqlReservas);
 			stmt.executeUpdate(sqlEmprestimos);
+			stmt.executeUpdate(sqlOperadores);
 		} catch (SQLException e) {
 			throw new PersistenciaException("Erro ao inicializar tabelas no banco MySQL: " + e.getMessage(), e);
 		}
