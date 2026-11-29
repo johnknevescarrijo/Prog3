@@ -136,7 +136,7 @@ public class UsuarioDAO {
 		}
 	}
 
-	private Usuario construirUsuario(ResultSet rs) throws SQLException, ValidacaoException, PersistenciaException {
+	static Usuario construirUsuario(ResultSet rs) throws SQLException, ValidacaoException, PersistenciaException {
 		String cpf = rs.getString("cpf");
 		String tipo = rs.getString("tipo");
 		String nome = rs.getString("nome");
