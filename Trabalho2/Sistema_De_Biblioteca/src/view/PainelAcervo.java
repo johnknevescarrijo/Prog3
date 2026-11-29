@@ -29,6 +29,7 @@ import exception.BibliotecaException;
 import model.ItemAcervo;
 import model.Jornal;
 import model.Livro;
+import model.Operador;
 import model.Revista;
 import model.Tese;
 import model.Usuario;
@@ -44,6 +45,7 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 	private static final String TIPO_TESE = "Tese";
 
 	private Biblioteca biblioteca;
+	private Operador operadorLogado;
 
 	private JComboBox<String> cbTipo;
 	private JTextField txtCodigo;
@@ -228,6 +230,19 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 		add(painelCentral, BorderLayout.CENTER);
 	}
 
+	public void setOperadorLogado(Operador operadorLogado) {
+		this.operadorLogado = operadorLogado;
+		atualizarPermissoes();
+	}
+
+	private boolean podeExcluir() {
+		return operadorLogado == null || operadorLogado.isAdministrador();
+	}
+
+	private void atualizarPermissoes() {
+		btnExcluir.setEnabled(podeExcluir());
+	}
+
 	public void atualizarDados() {
 		carregarTabela(biblioteca.listarItens());
 	}
@@ -340,6 +355,12 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 	}
 
 	private void excluirSelecionado() {
+		if (!podeExcluir()) {
+			JOptionPane.showMessageDialog(this,
+					"Acesso negado: apenas Administradores podem excluir itens do acervo.",
+					"Permissão Insuficiente", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
 		String codigo = obterCodigoSelecionadoOuCampo();
 		if (codigo == null || codigo.trim().isEmpty()) {
 			JOptionPane.showMessageDialog(this, "Selecione um item na tabela ou informe o código.",

@@ -53,6 +53,10 @@ public class Biblioteca {
 		}
 	}
 
+	public boolean isUsarPersistencia() {
+		return usarPersistencia;
+	}
+
 	private void inicializarEstruturas() {
 		this.acervo = new ArrayList<ItemAcervo>();
 		this.usuarios = new ArrayList<Usuario>();

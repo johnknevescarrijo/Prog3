@@ -6,8 +6,10 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -17,7 +19,9 @@ import javax.swing.SwingUtilities;
 
 import exception.PersistenciaException;
 import exception.ValidacaoException;
+import model.Operador;
 import service.Biblioteca;
+import service.ServicoAutenticacao;
 
 public class TelaPrincipal extends JFrame implements ActionListener {
 
@@ -29,9 +33,12 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 	private static final String CARD_RELATORIOS = "RELATORIOS";
 
 	private Biblioteca biblioteca;
+	private ServicoAutenticacao servicoAuth;
+	private Operador operadorLogado;
 
 	private CardLayout cardLayout;
 	private JPanel painelConteudo;
+	private JLabel lblRodapeOperador;
 
 	private PainelAcervo painelAcervo;
 	private PainelUsuarios painelUsuarios;
@@ -48,12 +55,21 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 	private JMenuItem menuItemEmprestimos;
 	private JMenuItem menuItemRelatorios;
 	private JMenuItem menuItemSair;
+	private JMenuItem menuItemTrocarUsuario;
+	private JMenuItem menuItemGerenciarOperadores;
 	private JMenuItem menuItemSobre;
 
 	public TelaPrincipal(Biblioteca biblioteca) {
+		this(biblioteca, null, null);
+	}
+
+	public TelaPrincipal(Biblioteca biblioteca, ServicoAutenticacao servicoAuth, Operador operadorLogado) {
 		super("Sistema de Gestão de Biblioteca");
 		this.biblioteca = biblioteca;
+		this.servicoAuth = servicoAuth;
+		this.operadorLogado = operadorLogado;
 		inicializarComponentes();
+		aplicarOperadorLogado();
 	}
 
 	private void inicializarComponentes() {
@@ -65,8 +81,31 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 		criarMenuBar();
 		criarBarraAtalhos();
 		criarPaineisCentrais();
+		criarRodape();
 
 		mostrarModulo(CARD_ACERVO);
+	}
+
+	private void criarRodape() {
+		lblRodapeOperador = new JLabel("Operador: -");
+		lblRodapeOperador.setBorder(BorderFactory.createEmptyBorder(4, 10, 6, 10));
+		add(lblRodapeOperador, BorderLayout.SOUTH);
+	}
+
+	private void aplicarOperadorLogado() {
+		if (operadorLogado != null) {
+			String info = operadorLogado.getNome() + " (" + operadorLogado.getPerfil().getRotulo() + ")";
+			setTitle("Sistema de Gestão de Biblioteca - " + info);
+			lblRodapeOperador.setText("Operador logado: " + info + " | Login: " + operadorLogado.getLogin());
+		} else {
+			setTitle("Sistema de Gestão de Biblioteca");
+			lblRodapeOperador.setText("Operador logado: Modo sem autenticação");
+		}
+		boolean admin = servicoAuth != null && operadorLogado != null && operadorLogado.isAdministrador();
+		menuItemGerenciarOperadores.setEnabled(admin);
+		menuItemTrocarUsuario.setEnabled(servicoAuth != null);
+		painelAcervo.setOperadorLogado(operadorLogado);
+		painelUsuarios.setOperadorLogado(operadorLogado);
 	}
 
 	private void criarMenuBar() {
@@ -92,12 +131,21 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 		menuModulos.addSeparator();
 		menuModulos.add(menuItemSair);
 
+		JMenu menuConta = new JMenu("Conta");
+		menuItemTrocarUsuario = new JMenuItem("Trocar Usuário");
+		menuItemGerenciarOperadores = new JMenuItem("Gerenciar Operadores");
+		menuItemTrocarUsuario.addActionListener(this);
+		menuItemGerenciarOperadores.addActionListener(this);
+		menuConta.add(menuItemTrocarUsuario);
+		menuConta.add(menuItemGerenciarOperadores);
+
 		JMenu menuAjuda = new JMenu("Ajuda");
 		menuItemSobre = new JMenuItem("Sobre");
 		menuItemSobre.addActionListener(this);
 		menuAjuda.add(menuItemSobre);
 
 		menuBar.add(menuModulos);
+		menuBar.add(menuConta);
 		menuBar.add(menuAjuda);
 		setJMenuBar(menuBar);
 	}
@@ -189,9 +237,33 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 			mostrarModulo(CARD_RELATORIOS);
 		} else if (origem == menuItemSair) {
 			confirmarSaida();
+		} else if (origem == menuItemTrocarUsuario) {
+			trocarUsuario();
+		} else if (origem == menuItemGerenciarOperadores) {
+			abrirGerenciamentoOperadores();
 		} else if (origem == menuItemSobre) {
 			exibirSobre();
 		}
+	}
+
+	private void trocarUsuario() {
+		if (servicoAuth == null) {
+			return;
+		}
+		TelaLogin loginDialog = new TelaLogin(this, servicoAuth);
+		Operador novoOperador = loginDialog.exibirDialogo();
+		if (novoOperador != null) {
+			this.operadorLogado = novoOperador;
+			aplicarOperadorLogado();
+		}
+	}
+
+	private void abrirGerenciamentoOperadores() {
+		if (servicoAuth == null || operadorLogado == null || !operadorLogado.isAdministrador()) {
+			return;
+		}
+		DialogoOperadores dialogo = new DialogoOperadores(this, servicoAuth, operadorLogado);
+		dialogo.setVisible(true);
 	}
 
 	public static Biblioteca inicializarBibliotecaComDialogo() {
@@ -233,8 +305,24 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 					System.exit(0);
 					return;
 				}
-				TelaPrincipal tela = new TelaPrincipal(biblioteca);
-				tela.setVisible(true);
+				try {
+					ServicoAutenticacao servicoAuth = new ServicoAutenticacao(biblioteca.isUsarPersistencia());
+					TelaLogin login = new TelaLogin(null, servicoAuth);
+					Operador operador = login.exibirDialogo();
+					if (operador == null) {
+						System.exit(0);
+						return;
+					}
+					TelaPrincipal tela = new TelaPrincipal(biblioteca, servicoAuth, operador);
+					tela.setVisible(true);
+				} catch (PersistenciaException | ValidacaoException ex) {
+					JOptionPane.showMessageDialog(
+							null,
+							"Erro ao inicializar serviço de autenticação: " + ex.getMessage(),
+							"Erro de Autenticação",
+							JOptionPane.ERROR_MESSAGE);
+					System.exit(0);
+				}
 			}
 		});
 	}
