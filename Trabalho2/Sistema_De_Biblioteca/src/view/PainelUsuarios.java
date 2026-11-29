@@ -279,6 +279,7 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 
 			biblioteca.editarUsuario(atualizado);
 			JOptionPane.showMessageDialog(this, "Usuário atualizado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+			limparFormulario();
 			atualizarDados();
 		} catch (BibliotecaException ex) {
 			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
@@ -371,6 +372,8 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 		try {
 			Usuario usuario = biblioteca.buscarUsuarioPorCpf(valorCpf.toString());
 			txtCpf.setText(usuario.getCpf());
+			txtCpf.setEditable(false);
+			btnCadastrar.setEnabled(false);
 			txtNome.setText(usuario.getNome());
 			txtEmail.setText(usuario.getEmail());
 
@@ -397,6 +400,8 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 
 	private void limparFormulario() {
 		txtCpf.setText("");
+		txtCpf.setEditable(true);
+		btnCadastrar.setEnabled(true);
 		txtNome.setText("");
 		txtEmail.setText("");
 		txtMatricula.setText("");
