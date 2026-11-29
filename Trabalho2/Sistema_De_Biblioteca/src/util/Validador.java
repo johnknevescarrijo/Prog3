@@ -1,11 +1,14 @@
 package util;
 
+import java.time.Year;
+
 import exception.ValidacaoException;
 
 public class Validador {
 
 	private static final int ANO_MINIMO_PUBLICACAO = 1000;
-	public static final int ANO_ATUAL = 2026;
+	private static final int ANO_MAXIMO_DATA = 9999;
+	public static final int ANO_ATUAL = Year.now().getValue();
 
 	private Validador() {
 	}
@@ -107,10 +110,11 @@ public class Validador {
 	}
 
 	public static void validarAnoPublicacao(int ano) throws ValidacaoException {
-		if (ano < ANO_MINIMO_PUBLICACAO || ano > ANO_ATUAL) {
+		int anoAtual = Year.now().getValue();
+		if (ano < ANO_MINIMO_PUBLICACAO || ano > anoAtual) {
 			throw new ValidacaoException(
 					"Ano de publicação inválido: " + ano + ". Deve estar entre "
-							+ ANO_MINIMO_PUBLICACAO + " e " + ANO_ATUAL + ".");
+							+ ANO_MINIMO_PUBLICACAO + " e " + anoAtual + ".");
 		}
 	}
 
@@ -149,7 +153,7 @@ public class Validador {
 		int mes = Integer.parseInt(d.substring(3, 5));
 		int ano = Integer.parseInt(d.substring(6, 10));
 
-		if (ano < ANO_MINIMO_PUBLICACAO || ano > ANO_ATUAL) {
+		if (ano < ANO_MINIMO_PUBLICACAO || ano > ANO_MAXIMO_DATA) {
 			throw new ValidacaoException("Ano da data inválido: " + ano + ".");
 		}
 		if (mes < 1 || mes > 12) {
