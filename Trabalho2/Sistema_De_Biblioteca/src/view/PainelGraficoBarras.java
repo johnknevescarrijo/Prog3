@@ -6,7 +6,9 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
@@ -82,16 +84,19 @@ public class PainelGraficoBarras extends JPanel {
 				}
 			}
 
-			int linhasGrade = 4;
+			List<Long> escalaY = calcularEscalaY(maxValor);
+			int linhasGrade = escalaY.size() - 1;
+			long maxEscala = escalaY.get(linhasGrade);
+			int alturaUtil = Math.max(20, areaH - 18);
+
 			g2.setFont(new Font("SansSerif", Font.PLAIN, 11));
 			FontMetrics fmLabel = g2.getFontMetrics();
 			for (int i = 0; i <= linhasGrade; i++) {
-				int y = baseY - (areaH * i / linhasGrade);
+				int y = baseY - (alturaUtil * i / linhasGrade);
 				g2.setColor(new Color(232, 236, 240));
 				g2.drawLine(margemEsq, y, margemEsq + areaW, y);
 
-				long valorEscala = Math.round((double) maxValor * i / linhasGrade);
-				String textoEscala = String.valueOf(valorEscala);
+				String textoEscala = String.valueOf(escalaY.get(i));
 				g2.setColor(new Color(100, 108, 116));
 				g2.drawString(textoEscala, margemEsq - fmLabel.stringWidth(textoEscala) - 6, y + 4);
 			}
@@ -101,12 +106,12 @@ public class PainelGraficoBarras extends JPanel {
 
 			int qtd = dados.size();
 			int espacoSlot = Math.max(24, areaW / qtd);
-			int larguraBarra = Math.max(14, Math.min(56, (int) (espacoSlot * 0.6)));
+			int larguraBarra = Math.max(18, Math.min(72, (int) (espacoSlot * 0.5)));
 
 			int idx = 0;
 			for (Map.Entry<String, Long> entry : dados.entrySet()) {
 				long val = entry.getValue() != null ? entry.getValue().longValue() : 0L;
-				int alturaBarra = (int) Math.round(((double) val / maxValor) * (areaH - 14));
+				int alturaBarra = (int) Math.round(((double) val / maxEscala) * alturaUtil);
 				int slotX = margemEsq + idx * espacoSlot;
 				int x = slotX + (espacoSlot - larguraBarra) / 2;
 				int y = baseY - alturaBarra;
@@ -117,7 +122,7 @@ public class PainelGraficoBarras extends JPanel {
 				g2.setColor(new Color(40, 48, 56));
 				String valStr = String.valueOf(val);
 				int valX = x + (larguraBarra - fmLabel.stringWidth(valStr)) / 2;
-				g2.drawString(valStr, valX, Math.max(margemSup + 10, y - 5));
+				g2.drawString(valStr, valX, Math.max(margemSup + 12, y - 5));
 
 				String rotulo = truncarTexto(entry.getKey(), fmLabel, espacoSlot - 6);
 				int rotX = slotX + (espacoSlot - fmLabel.stringWidth(rotulo)) / 2;
@@ -129,6 +134,22 @@ public class PainelGraficoBarras extends JPanel {
 		} finally {
 			g2.dispose();
 		}
+	}
+
+	static List<Long> calcularEscalaY(long maxValor) {
+		List<Long> ticks = new ArrayList<Long>();
+		if (maxValor <= 4L) {
+			long maxEscala = Math.max(1L, maxValor);
+			for (long i = 0L; i <= maxEscala; i++) {
+				ticks.add(Long.valueOf(i));
+			}
+			return ticks;
+		}
+		long passo = (long) Math.ceil(maxValor / 4.0);
+		for (int i = 0; i <= 4; i++) {
+			ticks.add(Long.valueOf(passo * i));
+		}
+		return ticks;
 	}
 
 	private String truncarTexto(String texto, FontMetrics fm, int maxLargura) {
