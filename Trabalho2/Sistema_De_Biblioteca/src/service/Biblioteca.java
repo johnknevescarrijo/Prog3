@@ -1,10 +1,12 @@
 package service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import exception.EmprestimoException;
 import exception.PersistenciaException;
@@ -199,25 +201,21 @@ public class Biblioteca {
 	}
 
 	public List<ItemAcervo> pesquisarItens(String termo) {
-		List<ItemAcervo> resultado = new ArrayList<ItemAcervo>();
-		for (ItemAcervo item : this.acervo) {
-			if (item.correspondePesquisa(termo)) {
-				resultado.add(item);
-			}
-		}
-		return resultado;
+		return this.acervo.stream()
+				.filter(item -> item.correspondePesquisa(termo))
+				.collect(Collectors.toList());
 	}
 
 	public void excluirItem(String codigo)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
 		ItemAcervo item = buscarItemPorCodigo(codigo);
 
-		for (Emprestimo emp : this.emprestimos) {
-			if (emp.isAtivo() && emp.getItem().equals(item)) {
-				throw new EmprestimoException(
-						"Não é possível excluir o item '" + item.getCodigo()
-								+ "' pois possui empréstimo ativo.");
-			}
+		boolean possuiEmprestimoAtivo = this.emprestimos.stream()
+				.anyMatch(emp -> emp.isAtivo() && emp.getItem().equals(item));
+		if (possuiEmprestimoAtivo) {
+			throw new EmprestimoException(
+					"Não é possível excluir o item '" + item.getCodigo()
+							+ "' pois possui empréstimo ativo.");
 		}
 
 		if (this.usarPersistencia) {
@@ -312,13 +310,9 @@ public class Biblioteca {
 	}
 
 	public List<Usuario> pesquisarUsuarios(String termo) {
-		List<Usuario> resultado = new ArrayList<Usuario>();
-		for (Usuario usuario : this.usuarios) {
-			if (usuario.correspondePesquisa(termo)) {
-				resultado.add(usuario);
-			}
-		}
-		return resultado;
+		return this.usuarios.stream()
+				.filter(usuario -> usuario.correspondePesquisa(termo))
+				.collect(Collectors.toList());
 	}
 
 	public void excluirUsuario(String cpf)
@@ -359,13 +353,9 @@ public class Biblioteca {
 
 	public int contarEmprestimosAtivosDoUsuario(String cpf) {
 		String cpfLimpo = Validador.limparCpf(cpf);
-		int count = 0;
-		for (Emprestimo emp : this.emprestimos) {
-			if (emp.isAtivo() && emp.getUsuario().getCpf().equals(cpfLimpo)) {
-				count++;
-			}
-		}
-		return count;
+		return (int) this.emprestimos.stream()
+				.filter(emp -> emp.isAtivo() && emp.getUsuario().getCpf().equals(cpfLimpo))
+				.count();
 	}
 
 	// =========================================================================
@@ -546,23 +536,15 @@ public class Biblioteca {
 	}
 
 	public List<Emprestimo> pesquisarEmprestimos(String termo) {
-		List<Emprestimo> resultado = new ArrayList<Emprestimo>();
-		for (Emprestimo emp : this.emprestimos) {
-			if (emp.correspondePesquisa(termo)) {
-				resultado.add(emp);
-			}
-		}
-		return resultado;
+		return this.emprestimos.stream()
+				.filter(emp -> emp.correspondePesquisa(termo))
+				.collect(Collectors.toList());
 	}
 
 	public List<Emprestimo> relatorioItensEmprestados() {
-		List<Emprestimo> ativos = new ArrayList<Emprestimo>();
-		for (Emprestimo emp : this.emprestimos) {
-			if (emp.isAtivo()) {
-				ativos.add(emp);
-			}
-		}
-		return ativos;
+		return this.emprestimos.stream()
+				.filter(Emprestimo::isAtivo)
+				.collect(Collectors.toList());
 	}
 
 	public List<Emprestimo> relatorioEmprestimosEmAtraso(String dataReferencia)
@@ -585,13 +567,9 @@ public class Biblioteca {
 	public List<Emprestimo> relatorioHistoricoUsuario(String cpf)
 			throws ValidacaoException, RegistroNaoEncontradoException {
 		Usuario usuario = buscarUsuarioPorCpf(cpf);
-		List<Emprestimo> historico = new ArrayList<Emprestimo>();
-		for (Emprestimo emp : this.emprestimos) {
-			if (emp.getUsuario().equals(usuario)) {
-				historico.add(emp);
-			}
-		}
-		return historico;
+		return this.emprestimos.stream()
+				.filter(emp -> emp.getUsuario().equals(usuario))
+				.collect(Collectors.toList());
 	}
 
 	public Map<String, Integer> obterContagemEmprestimosPorItem() {
@@ -599,23 +577,8 @@ public class Biblioteca {
 	}
 
 	public List<ItemAcervo> relatorioItensMaisEmprestados() {
-		List<ItemAcervo> ordenados = new ArrayList<ItemAcervo>(this.acervo);
-		for (int i = 0; i < ordenados.size() - 1; i++) {
-			int indiceMaior = i;
-			int maiorQtd = obterContagemItem(ordenados.get(i));
-			for (int j = i + 1; j < ordenados.size(); j++) {
-				int qtdAtual = obterContagemItem(ordenados.get(j));
-				if (qtdAtual > maiorQtd) {
-					maiorQtd = qtdAtual;
-					indiceMaior = j;
-				}
-			}
-			if (indiceMaior != i) {
-				ItemAcervo temp = ordenados.get(i);
-				ordenados.set(i, ordenados.get(indiceMaior));
-				ordenados.set(indiceMaior, temp);
-			}
-		}
-		return ordenados;
+		return this.acervo.stream()
+				.sorted(Comparator.comparingInt(this::obterContagemItem).reversed())
+				.collect(Collectors.toList());
 	}
 }
