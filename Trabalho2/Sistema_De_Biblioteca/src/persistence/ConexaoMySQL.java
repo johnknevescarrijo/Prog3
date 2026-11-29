@@ -9,9 +9,30 @@ import exception.PersistenciaException;
 
 public class ConexaoMySQL {
 
-	private static final String URL = "jdbc:mysql://localhost:3306/biblioteca_bd?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-	private static final String USUARIO = "root";
-	private static final String SENHA = "root";
+	private static final String HOST = obterConfig("BIBLIOTECA_DB_HOST", "localhost");
+	private static final String PORT = obterConfig("BIBLIOTECA_DB_PORT", "3306");
+	private static final String SCHEMA = obterConfig("BIBLIOTECA_DB_NAME", "biblioteca_bd");
+	private static final String USUARIO = obterConfig("BIBLIOTECA_DB_USER", "root");
+	private static final String SENHA = obterConfig("BIBLIOTECA_DB_PASS", "root");
+	private static final String PARAMS = "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+	private static final String URL_SERVIDOR = "jdbc:mysql://" + HOST + ":" + PORT + "/" + PARAMS;
+	private static final String URL = "jdbc:mysql://" + HOST + ":" + PORT + "/" + SCHEMA + PARAMS;
+
+	private static String obterConfig(String env, String padrao) {
+		String valor = System.getenv(env);
+		if (valor == null || valor.trim().isEmpty()) {
+			return padrao;
+		}
+		return valor.trim();
+	}
+
+	private static Connection obterConexaoServidor() throws PersistenciaException {
+		try {
+			return DriverManager.getConnection(URL_SERVIDOR, USUARIO, SENHA);
+		} catch (SQLException e) {
+			throw new PersistenciaException("Erro ao conectar ao servidor MySQL: " + e.getMessage(), e);
+		}
+	}
 
 	public static Connection obterConexao() throws PersistenciaException {
 		try {
@@ -30,6 +51,19 @@ public class ConexaoMySQL {
 	}
 
 	public static void inicializarBanco() throws PersistenciaException {
+		if (!SCHEMA.matches("[a-zA-Z0-9_]+")) {
+			throw new PersistenciaException("Nome de schema inválido: " + SCHEMA);
+		}
+
+		String sqlCreateDatabase = "CREATE DATABASE IF NOT EXISTS `" + SCHEMA
+				+ "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
+
+		try (Connection connServidor = obterConexaoServidor();
+				Statement stmtServidor = connServidor.createStatement()) {
+			stmtServidor.executeUpdate(sqlCreateDatabase);
+		} catch (SQLException e) {
+			throw new PersistenciaException("Erro ao criar schema '" + SCHEMA + "' no MySQL: " + e.getMessage(), e);
+		}
 		String sqlItens = "CREATE TABLE IF NOT EXISTS itens_acervo ("
 				+ "codigo VARCHAR(50) PRIMARY KEY, "
 				+ "tipo VARCHAR(20) NOT NULL, "
