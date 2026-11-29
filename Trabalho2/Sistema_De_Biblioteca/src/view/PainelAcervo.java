@@ -329,6 +329,7 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 
 			biblioteca.editarItem(atualizado);
 			JOptionPane.showMessageDialog(this, "Item atualizado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+			limparFormulario();
 			atualizarDados();
 		} catch (NumberFormatException ex) {
 			JOptionPane.showMessageDialog(this, "Informe números válidos para campos numéricos (" + ex.getMessage() + ").",
@@ -388,6 +389,8 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 		try {
 			ItemAcervo item = biblioteca.buscarItemPorCodigo(valorCodigo.toString());
 			txtCodigo.setText(item.getCodigo());
+			txtCodigo.setEditable(false);
+			btnCadastrar.setEnabled(false);
 			txtTitulo.setText(item.getTitulo());
 			txtAutor.setText(item.getAutor());
 			txtCategoria.setText(item.getCategoria());
@@ -422,6 +425,8 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 
 	private void limparFormulario() {
 		txtCodigo.setText("");
+		txtCodigo.setEditable(true);
+		btnCadastrar.setEnabled(true);
 		txtTitulo.setText("");
 		txtAutor.setText("");
 		txtCategoria.setText("");
