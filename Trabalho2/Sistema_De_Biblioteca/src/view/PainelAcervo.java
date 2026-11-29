@@ -20,12 +20,14 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingWorker;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
 import exception.BibliotecaException;
+import model.DadosLivroISBN;
 import model.ItemAcervo;
 import model.Jornal;
 import model.Livro;
@@ -34,6 +36,7 @@ import model.Revista;
 import model.Tese;
 import model.Usuario;
 import service.Biblioteca;
+import service.BuscadorISBNService;
 
 public class PainelAcervo extends JPanel implements ActionListener, ItemListener {
 
@@ -59,6 +62,9 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 
 	private JTextField txtIsbn;
 	private JTextField txtPaginas;
+	private JButton btnSimularScanner;
+	private JButton btnBuscarIsbnApi;
+	private final BuscadorISBNService buscadorIsbnService = new BuscadorISBNService();
 
 	private JTextField txtEdicao;
 	private JTextField txtMes;
@@ -127,8 +133,20 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 		JPanel cardLivro = new JPanel(new GridLayout(1, 4, 8, 6));
 		txtIsbn = new JTextField();
 		txtPaginas = new JTextField();
+		btnSimularScanner = new JButton("Simular Scanner");
+		btnBuscarIsbnApi = new JButton("Buscar ISBN (API)");
+		btnSimularScanner.addActionListener(this);
+		btnBuscarIsbnApi.addActionListener(this);
+
+		JPanel painelIsbn = new JPanel(new BorderLayout(4, 0));
+		JPanel painelBotoesIsbn = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
+		painelBotoesIsbn.add(btnSimularScanner);
+		painelBotoesIsbn.add(btnBuscarIsbnApi);
+		painelIsbn.add(txtIsbn, BorderLayout.CENTER);
+		painelIsbn.add(painelBotoesIsbn, BorderLayout.EAST);
+
 		cardLivro.add(new JLabel("ISBN:"));
-		cardLivro.add(txtIsbn);
+		cardLivro.add(painelIsbn);
 		cardLivro.add(new JLabel("Nº Páginas:"));
 		cardLivro.add(txtPaginas);
 
@@ -469,6 +487,63 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 		carregarTabela(biblioteca.pesquisarItens(termo));
 	}
 
+	private void simularScannerIsbn() {
+		List<String> exemplos = BuscadorISBNService.listarIsbnsExemplo();
+		String[] opcoes = exemplos.toArray(new String[0]);
+		Object escolhido = JOptionPane.showInputDialog(
+				this,
+				"Simulação de leitor de código de barras.\nSelecione um ISBN ou confirme para leitura automática:",
+				"Simular Scanner ISBN",
+				JOptionPane.QUESTION_MESSAGE,
+				null,
+				opcoes,
+				opcoes[0]);
+		String isbn = (escolhido != null) ? escolhido.toString() : BuscadorISBNService.simularLeituraCodigoBarras();
+		txtIsbn.setText(isbn);
+		buscarIsbnNaApi();
+	}
+
+	private void buscarIsbnNaApi() {
+		final String isbnInformado = txtIsbn.getText();
+		btnSimularScanner.setEnabled(false);
+		btnBuscarIsbnApi.setEnabled(false);
+
+		SwingWorker<DadosLivroISBN, Void> worker = new SwingWorker<DadosLivroISBN, Void>() {
+			@Override
+			protected DadosLivroISBN doInBackground() throws Exception {
+				return buscadorIsbnService.buscarPorIsbn(isbnInformado);
+			}
+
+			@Override
+			protected void done() {
+				btnSimularScanner.setEnabled(true);
+				btnBuscarIsbnApi.setEnabled(true);
+				try {
+					DadosLivroISBN dados = get();
+					txtIsbn.setText(dados.getIsbn());
+					txtTitulo.setText(dados.getTitulo());
+					txtAutor.setText(dados.getAutor());
+					txtCategoria.setText(dados.getCategoria());
+					if (dados.getAnoPublicacao() > 0) {
+						txtAno.setText(String.valueOf(dados.getAnoPublicacao()));
+					}
+					if (dados.getNumeroPaginas() > 0) {
+						txtPaginas.setText(String.valueOf(dados.getNumeroPaginas()));
+					}
+					JOptionPane.showMessageDialog(PainelAcervo.this,
+							"Dados carregados automaticamente via " + dados.getFonte() + "!",
+							"Busca ISBN", JOptionPane.INFORMATION_MESSAGE);
+				} catch (Exception ex) {
+					Throwable causa = (ex.getCause() != null) ? ex.getCause() : ex;
+					JOptionPane.showMessageDialog(PainelAcervo.this,
+							causa.getMessage(),
+							"Busca ISBN", JOptionPane.WARNING_MESSAGE);
+				}
+			}
+		};
+		worker.execute();
+	}
+
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		Object origem = e.getSource();
@@ -485,6 +560,10 @@ public class PainelAcervo extends JPanel implements ActionListener, ItemListener
 		} else if (origem == btnListarTodos) {
 			txtBusca.setText("");
 			atualizarDados();
+		} else if (origem == btnSimularScanner) {
+			simularScannerIsbn();
+		} else if (origem == btnBuscarIsbnApi) {
+			buscarIsbnNaApi();
 		}
 	}
 
