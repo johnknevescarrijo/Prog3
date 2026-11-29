@@ -17,9 +17,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import exception.BibliotecaException;
 import exception.PersistenciaException;
 import exception.ValidacaoException;
 import model.Operador;
+import persistence.SeedDados;
 import service.Biblioteca;
 import service.ServicoAutenticacao;
 
@@ -57,6 +59,7 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 	private JMenuItem menuItemSair;
 	private JMenuItem menuItemTrocarUsuario;
 	private JMenuItem menuItemGerenciarOperadores;
+	private JMenuItem menuItemPopularExemplos;
 	private JMenuItem menuItemSobre;
 
 	public TelaPrincipal(Biblioteca biblioteca) {
@@ -103,6 +106,7 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 		}
 		boolean admin = servicoAuth != null && operadorLogado != null && operadorLogado.isAdministrador();
 		menuItemGerenciarOperadores.setEnabled(admin);
+		menuItemPopularExemplos.setEnabled(operadorLogado == null || operadorLogado.isAdministrador());
 		menuItemTrocarUsuario.setEnabled(servicoAuth != null);
 		painelAcervo.setOperadorLogado(operadorLogado);
 		painelUsuarios.setOperadorLogado(operadorLogado);
@@ -134,10 +138,14 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 		JMenu menuConta = new JMenu("Conta");
 		menuItemTrocarUsuario = new JMenuItem("Trocar Usuário");
 		menuItemGerenciarOperadores = new JMenuItem("Gerenciar Operadores");
+		menuItemPopularExemplos = new JMenuItem("Popular Dados de Exemplo");
 		menuItemTrocarUsuario.addActionListener(this);
 		menuItemGerenciarOperadores.addActionListener(this);
+		menuItemPopularExemplos.addActionListener(this);
 		menuConta.add(menuItemTrocarUsuario);
 		menuConta.add(menuItemGerenciarOperadores);
+		menuConta.addSeparator();
+		menuConta.add(menuItemPopularExemplos);
 
 		JMenu menuAjuda = new JMenu("Ajuda");
 		menuItemSobre = new JMenuItem("Sobre");
@@ -241,8 +249,40 @@ public class TelaPrincipal extends JFrame implements ActionListener {
 			trocarUsuario();
 		} else if (origem == menuItemGerenciarOperadores) {
 			abrirGerenciamentoOperadores();
+		} else if (origem == menuItemPopularExemplos) {
+			popularDadosDeExemplo();
 		} else if (origem == menuItemSobre) {
 			exibirSobre();
+		}
+	}
+
+	private void atualizarTodosPaineis() {
+		painelAcervo.atualizarDados();
+		painelUsuarios.atualizarDados();
+		painelEmprestimos.atualizarDados();
+		painelRelatorios.atualizarDados();
+	}
+
+	private void popularDadosDeExemplo() {
+		if (operadorLogado != null && !operadorLogado.isAdministrador()) {
+			JOptionPane.showMessageDialog(this,
+					"Acesso negado: apenas Administradores podem popular dados de exemplo.",
+					"Permissão Insuficiente", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+		try {
+			SeedDados.ResultadoSeed res = SeedDados.carregarExemplosFaltantes(biblioteca);
+			atualizarTodosPaineis();
+			JOptionPane.showMessageDialog(this,
+					"Carga de exemplos concluída!\n"
+							+ "Itens adicionados: " + res.getItensAdicionados() + "\n"
+							+ "Usuários adicionados: " + res.getUsuariosAdicionados() + "\n"
+							+ "Empréstimos adicionados: " + res.getEmprestimosAdicionados(),
+					"Popular Dados de Exemplo", JOptionPane.INFORMATION_MESSAGE);
+		} catch (BibliotecaException ex) {
+			JOptionPane.showMessageDialog(this,
+					"Erro ao popular dados de exemplo: " + ex.getMessage(),
+					"Erro", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
