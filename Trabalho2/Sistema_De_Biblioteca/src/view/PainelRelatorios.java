@@ -6,12 +6,16 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -19,6 +23,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.RowFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
@@ -27,6 +32,7 @@ import model.Emprestimo;
 import model.ItemAcervo;
 import model.Usuario;
 import service.Biblioteca;
+import util.ExportadorCSV;
 
 public class PainelRelatorios extends JPanel implements ActionListener, ItemListener {
 
@@ -49,6 +55,7 @@ public class PainelRelatorios extends JPanel implements ActionListener, ItemList
 	private JTextField txtFiltro;
 	private JButton btnFiltrar;
 	private JButton btnLimparFiltro;
+	private JButton btnExportarCsv;
 
 	private DefaultTableModel modeloTabela;
 	private JTable tabela;
@@ -112,13 +119,16 @@ public class PainelRelatorios extends JPanel implements ActionListener, ItemList
 		txtFiltro = new JTextField(22);
 		btnFiltrar = new JButton("Filtrar");
 		btnLimparFiltro = new JButton("Limpar Filtro");
+		btnExportarCsv = new JButton("Exportar CSV");
 
 		btnFiltrar.addActionListener(this);
 		btnLimparFiltro.addActionListener(this);
+		btnExportarCsv.addActionListener(this);
 
 		painelFiltro.add(txtFiltro);
 		painelFiltro.add(btnFiltrar);
 		painelFiltro.add(btnLimparFiltro);
+		painelFiltro.add(btnExportarCsv);
 
 		painelSuperior.add(painelControles, BorderLayout.NORTH);
 		painelSuperior.add(painelFiltro, BorderLayout.SOUTH);
@@ -306,6 +316,55 @@ public class PainelRelatorios extends JPanel implements ActionListener, ItemList
 		});
 	}
 
+	private void exportarCsv() {
+		if (modeloTabela.getColumnCount() == 0) {
+			JOptionPane.showMessageDialog(this, "Não há relatório gerado para exportar.",
+					"Aviso", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		JFileChooser chooser = new JFileChooser();
+		chooser.setDialogTitle("Exportar Relatório em CSV");
+		chooser.setFileFilter(new FileNameExtensionFilter("Arquivos CSV (*.csv)", "csv"));
+		chooser.setSelectedFile(new File("relatorio_biblioteca.csv"));
+
+		if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+			return;
+		}
+
+		File arquivo = chooser.getSelectedFile();
+		if (!arquivo.getName().toLowerCase().endsWith(".csv")) {
+			arquivo = new File(arquivo.getParentFile(), arquivo.getName() + ".csv");
+		}
+
+		List<String> cabecalhos = new ArrayList<String>();
+		for (int c = 0; c < modeloTabela.getColumnCount(); c++) {
+			cabecalhos.add(modeloTabela.getColumnName(c));
+		}
+
+		List<List<String>> linhas = new ArrayList<List<String>>();
+		for (int viewRow = 0; viewRow < tabela.getRowCount(); viewRow++) {
+			int modelRow = tabela.convertRowIndexToModel(viewRow);
+			List<String> linha = new ArrayList<String>();
+			for (int c = 0; c < modeloTabela.getColumnCount(); c++) {
+				Object val = modeloTabela.getValueAt(modelRow, c);
+				linha.add(val != null ? val.toString() : "");
+			}
+			linhas.add(linha);
+		}
+
+		try {
+			ExportadorCSV.exportar(arquivo, cabecalhos, linhas);
+			JOptionPane.showMessageDialog(this,
+					"Relatório exportado com sucesso para:\n" + arquivo.getAbsolutePath(),
+					"Exportação CSV", JOptionPane.INFORMATION_MESSAGE);
+		} catch (IOException ex) {
+			JOptionPane.showMessageDialog(this,
+					"Erro ao exportar arquivo CSV: " + ex.getMessage(),
+					"Erro de E/S", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		Object origem = e.getSource();
@@ -316,6 +375,8 @@ public class PainelRelatorios extends JPanel implements ActionListener, ItemList
 		} else if (origem == btnLimparFiltro) {
 			txtFiltro.setText("");
 			sorter.setRowFilter(null);
+		} else if (origem == btnExportarCsv) {
+			exportarCsv();
 		}
 	}
 
