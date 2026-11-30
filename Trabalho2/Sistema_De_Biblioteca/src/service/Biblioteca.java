@@ -121,6 +121,7 @@ public class Biblioteca {
 	// RF01 - Gestão do Acervo
 	// =========================================================================
 
+	// RF01 - Cadastrar item do acervo
 	public void cadastrarItem(ItemAcervo item) throws ValidacaoException, PersistenciaException {
 		if (item == null) {
 			throw new ValidacaoException("O item do acervo não pode ser nulo.");
@@ -139,6 +140,7 @@ public class Biblioteca {
 		this.contagemEmprestimosPorItem.put(item.getCodigo(), 0);
 	}
 
+	// RF01 - Buscar item por código
 	public ItemAcervo buscarItemPorCodigo(String codigo)
 			throws ValidacaoException, RegistroNaoEncontradoException {
 		Validador.validarTextoObrigatorio(codigo, "Código");
@@ -149,6 +151,7 @@ public class Biblioteca {
 		return item;
 	}
 
+	// RF01 - Editar item do acervo
 	public void editarItem(ItemAcervo itemAtualizado)
 			throws ValidacaoException, RegistroNaoEncontradoException, PersistenciaException {
 		if (itemAtualizado == null) {
@@ -181,6 +184,7 @@ public class Biblioteca {
 		}
 	}
 
+	// RF01 - Editar dados básicos do item
 	public void editarItemDadosBasicos(String codigo, String titulo, String autor,
 			String categoria, int anoPublicacao)
 			throws ValidacaoException, RegistroNaoEncontradoException, PersistenciaException {
@@ -201,16 +205,19 @@ public class Biblioteca {
 		}
 	}
 
+	// RF01 - Listar itens do acervo
 	public List<ItemAcervo> listarItens() {
 		return new ArrayList<ItemAcervo>(this.acervo);
 	}
 
+	// RF01 - Pesquisar itens por título, autor, categoria ou código
 	public List<ItemAcervo> pesquisarItens(String termo) {
 		return this.acervo.stream()
 				.filter(item -> item.correspondePesquisa(termo))
 				.collect(Collectors.toList());
 	}
 
+	// RF01 - Excluir item do acervo
 	public void excluirItem(String codigo)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
 		ItemAcervo item = buscarItemPorCodigo(codigo);
@@ -242,6 +249,7 @@ public class Biblioteca {
 	// RF02 - Gestão de Usuários
 	// =========================================================================
 
+	// RF02 - Cadastrar usuário
 	public void cadastrarUsuario(Usuario usuario) throws ValidacaoException, PersistenciaException {
 		if (usuario == null) {
 			throw new ValidacaoException("O usuário não pode ser nulo.");
@@ -270,6 +278,7 @@ public class Biblioteca {
 		return usuario;
 	}
 
+	// RF02 - Editar usuário
 	public void editarUsuario(Usuario usuarioAtualizado)
 			throws ValidacaoException, RegistroNaoEncontradoException, PersistenciaException {
 		if (usuarioAtualizado == null) {
@@ -295,6 +304,7 @@ public class Biblioteca {
 		this.usuariosPorCpf.put(cpfLimpo, usuarioAtualizado);
 	}
 
+	// RF02 - Editar dados básicos do usuário
 	public void editarUsuarioDadosBasicos(String cpf, String nome, String email)
 			throws ValidacaoException, RegistroNaoEncontradoException, PersistenciaException {
 		Usuario usuario = buscarUsuarioPorCpf(cpf);
@@ -310,6 +320,7 @@ public class Biblioteca {
 		}
 	}
 
+	// RF02 - Listar usuários
 	public List<Usuario> listarUsuarios() {
 		return new ArrayList<Usuario>(this.usuarios);
 	}
@@ -320,6 +331,7 @@ public class Biblioteca {
 				.collect(Collectors.toList());
 	}
 
+	// RF02 - Excluir usuário
 	public void excluirUsuario(String cpf)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
 		Usuario usuario = buscarUsuarioPorCpf(cpf);
@@ -367,6 +379,7 @@ public class Biblioteca {
 	// RF03 - Registrar Empréstimo
 	// =========================================================================
 
+	// RF03 - Registrar empréstimo (disponibilidade, limite e multas)
 	public Emprestimo registrarEmprestimo(String codigoEmprestimo, String cpfUsuario,
 			String codigoItem, String dataEmprestimo)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
@@ -435,6 +448,7 @@ public class Biblioteca {
 	// RF04 - Registrar Devolução
 	// =========================================================================
 
+	// RF04 - Registrar devolução e calcular multa por atraso
 	public double registrarDevolucao(String codigoEmprestimo, String dataDevolucao)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
 		Emprestimo emprestimo = buscarEmprestimoPorCodigo(codigoEmprestimo);
@@ -457,6 +471,7 @@ public class Biblioteca {
 	// RF05 - Renovar Empréstimo
 	// =========================================================================
 
+	// RF05 - Renovar empréstimo (até 2 vezes, sem reserva)
 	public void renovarEmprestimo(String codigoEmprestimo, String dataAtual)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
 		Emprestimo emprestimo = buscarEmprestimoPorCodigo(codigoEmprestimo);
@@ -477,6 +492,7 @@ public class Biblioteca {
 	// RF06 - Gestão de Reservas
 	// =========================================================================
 
+	// RF06 - Reservar item emprestado em fila de espera
 	public void reservarItem(String cpfUsuario, String codigoItem)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
 		Usuario usuario = buscarUsuarioPorCpf(cpfUsuario);
@@ -507,6 +523,7 @@ public class Biblioteca {
 		}
 	}
 
+	// RF06 - Cancelar reserva na fila de espera
 	public void cancelarReserva(String cpfUsuario, String codigoItem)
 			throws ValidacaoException, RegistroNaoEncontradoException, EmprestimoException, PersistenciaException {
 		Usuario usuario = buscarUsuarioPorCpf(cpfUsuario);
@@ -546,12 +563,14 @@ public class Biblioteca {
 				.collect(Collectors.toList());
 	}
 
+	// RF07 - Relatório de itens emprestados
 	public List<Emprestimo> relatorioItensEmprestados() {
 		return this.emprestimos.stream()
 				.filter(Emprestimo::isAtivo)
 				.collect(Collectors.toList());
 	}
 
+	// RF07 - Relatório de empréstimos em atraso
 	public List<Emprestimo> relatorioEmprestimosEmAtraso(String dataReferencia)
 			throws ValidacaoException, PersistenciaException {
 		Validador.validarData(dataReferencia);
@@ -569,6 +588,7 @@ public class Biblioteca {
 		return atrasados;
 	}
 
+	// RF07 - Relatório de histórico por usuário
 	public List<Emprestimo> relatorioHistoricoUsuario(String cpf)
 			throws ValidacaoException, RegistroNaoEncontradoException {
 		Usuario usuario = buscarUsuarioPorCpf(cpf);
@@ -581,6 +601,7 @@ public class Biblioteca {
 		return new HashMap<String, Integer>(this.contagemEmprestimosPorItem);
 	}
 
+	// RF07 - Relatório de itens mais emprestados
 	public List<ItemAcervo> relatorioItensMaisEmprestados() {
 		return this.acervo.stream()
 				.sorted(Comparator.comparingInt(this::obterContagemItem).reversed())

@@ -63,6 +63,7 @@ public class Validador {
 		return (resto < 2) ? 0 : (11 - resto);
 	}
 
+	// RF02 - Validação de CPF
 	public static void validarCpf(String cpf) throws ValidacaoException {
 		if (!isCpfValido(cpf)) {
 			throw new ValidacaoException("CPF inválido.");
@@ -96,6 +97,7 @@ public class Validador {
 		return true;
 	}
 
+	// RF02 - Validação de e-mail
 	public static void validarEmail(String email) throws ValidacaoException {
 		if (!isEmailValido(email)) {
 			throw new ValidacaoException("E-mail inválido.");

@@ -20,6 +20,7 @@ import model.Tese;
 import model.Usuario;
 import util.Validador;
 
+// RF08 - Persistência DAO/JDBC de itens do acervo e reservas
 public class ItemAcervoDAO {
 
 	public void inserir(ItemAcervo item) throws PersistenciaException {

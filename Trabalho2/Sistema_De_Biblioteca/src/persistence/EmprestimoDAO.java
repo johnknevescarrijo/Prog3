@@ -16,6 +16,7 @@ import model.ItemAcervo;
 import model.StatusEmprestimo;
 import model.Usuario;
 
+// RF08 - Persistência DAO/JDBC de empréstimos
 public class EmprestimoDAO {
 
 	public void inserir(Emprestimo emprestimo) throws PersistenciaException {
