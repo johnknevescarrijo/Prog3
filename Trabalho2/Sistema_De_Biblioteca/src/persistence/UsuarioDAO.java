@@ -16,6 +16,7 @@ import model.Usuario;
 import model.Visitante;
 import util.Validador;
 
+// RF08 - Persistência DAO/JDBC de usuários
 public class UsuarioDAO {
 
 	public void inserir(Usuario usuario) throws PersistenciaException {
