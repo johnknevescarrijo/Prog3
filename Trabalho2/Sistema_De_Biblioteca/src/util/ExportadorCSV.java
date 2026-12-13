@@ -8,8 +8,8 @@ import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/**
- * Utilitário de exportação de dados tabulares para arquivos CSV usando java.io.
+/*
+  Utilitário de exportação de dados tabulares para arquivos CSV usando java.io.
  */
 public class ExportadorCSV {
 
@@ -19,14 +19,7 @@ public class ExportadorCSV {
 	private ExportadorCSV() {
 	}
 
-	/**
-	 * Exporta cabeçalhos e linhas para um arquivo CSV em UTF-8 com BOM.
-	 *
-	 * @param arquivo    arquivo de destino
-	 * @param cabecalhos colunas do cabeçalho
-	 * @param linhas     lista de linhas com os valores
-	 * @throws IOException caso ocorra erro de escrita ou parâmetros inválidos
-	 */
+	
 	public static void exportar(File arquivo, List<String> cabecalhos, List<List<String>> linhas)
 			throws IOException {
 		if (arquivo == null) {

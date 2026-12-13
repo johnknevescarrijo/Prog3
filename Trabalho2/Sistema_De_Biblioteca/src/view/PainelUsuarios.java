@@ -40,6 +40,7 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 	private static final String TIPO_ALUNO = "Aluno";
 	private static final String TIPO_PROFESSOR = "Professor";
 	private static final String TIPO_VISITANTE = "Visitante";
+	private static final String TIPO_PESQUISADOR = "Pesquisador";
 
 	private Biblioteca biblioteca;
 	private Operador operadorLogado;
@@ -60,6 +61,8 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 
 	private JTextField txtDocumento;
 	private JTextField txtTelefone;
+	
+	private JTextField txtNumeroPesquisa;
 
 	private JButton btnCadastrar;
 	private JButton btnEditar;
@@ -89,7 +92,7 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 		painelSuperior.setBorder(BorderFactory.createTitledBorder("Cadastro e Edição de Usuários"));
 
 		JPanel painelComum = new JPanel(new GridLayout(2, 4, 8, 6));
-		cbTipo = new JComboBox<String>(new String[] { TIPO_ALUNO, TIPO_PROFESSOR, TIPO_VISITANTE });
+		cbTipo = new JComboBox<String>(new String[] { TIPO_ALUNO, TIPO_PROFESSOR, TIPO_VISITANTE,TIPO_PESQUISADOR });
 		cbTipo.addItemListener(this);
 
 		txtCpf = new JTextField();
@@ -132,10 +135,17 @@ public class PainelUsuarios extends JPanel implements ActionListener, ItemListen
 		cardVisitante.add(txtDocumento);
 		cardVisitante.add(new JLabel("Telefone:"));
 		cardVisitante.add(txtTelefone);
-
+		
+		JPanel cardPesquisador = new JPanel(new GridLayout(1,4,8,6));
+		txtNumeroPesquisa = new JTextField();
+		cardPesquisador.add(new JLabel("Numero Pesquisador:"));
+		cardPesquisador.add(txtNumeroPesquisa);
+		
+		
 		painelEspecificos.add(cardAluno, TIPO_ALUNO);
 		painelEspecificos.add(cardProfessor, TIPO_PROFESSOR);
 		painelEspecificos.add(cardVisitante, TIPO_VISITANTE);
+		painelEspecificos.add(cardPesquisador,TIPO_PESQUISADOR);
 
 		JPanel painelBotoesForm = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
 		btnCadastrar = new JButton("Cadastrar");
