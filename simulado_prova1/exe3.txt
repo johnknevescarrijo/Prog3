@@ -1,0 +1,9 @@
+Diferencie sobrecarga de métodos (overloading) de sobrescrita de
+métodos (overriding). Explique como o polimorfismo permite processar objetos de
+diferentes subclasses de maneira genérica a partir de uma mesma superclasse.
+
+R:a sobrecarga ocorre quando um unico metodo tem diferentes parametros dentro de uma mesma classe 
+a sobrescrita e quando um metodo que e da  classe base e reescrito na classe herdada
+O polimorfismo permite tratar objetos de diferentes subclasses de maneira genérica a partir de uma mesma superclasse compartilhada. Em tempo de execução, a chamada de um método genérico executa
+o comportamento específico definido na subclasse do objeto acionado, tornando os sistemas simples e facilmente extensíveis. 
+

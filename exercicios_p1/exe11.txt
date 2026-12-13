@@ -1,0 +1,3 @@
+11)Por que não se deve usar o operador  == para comparar duas String's? Qual método deve ser utilizado?
+R:o operador == não consegui verificar se duas strings são iguais porque compara referencias 
+verifica se duas variaveis apontam para o mesmo objeto em memoria, o metodo que deve utilizar e o equals()

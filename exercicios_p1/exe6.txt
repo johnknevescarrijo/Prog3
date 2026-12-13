@@ -1,0 +1,4 @@
+6)Quais são os comandos de decisão e de repetição fornecidos pelo Java, e o que define o escopo de uma variável?
+R: comandos de decisão:if-else-elseif , switch/case/default,condição ? valor1 : valor2 .
+comandos de repetição: while,for,do while.
+o escopo de uma variavel: Escopo é a região do código onde a variável existe e pode ser acessada.  

@@ -1,0 +1,3 @@
+5)O que é a operação de casting e em quais situações a conversão explícita é necessária?
+R: casting força a conversão de um tipo para outro. a conversãp explicita so e necessaria
+quando ocorre risco de perca de informação.

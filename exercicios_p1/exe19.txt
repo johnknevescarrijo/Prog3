@@ -1,0 +1,5 @@
+19)Qual a diferença entre Sobrescrita (Overriding) e Sobrecarga (Overloading) de métodos?
+R:
+
+Sobrescrita: ela consegui chamar um metodo ja definido na superclasse mas fornecendo uma implementação especifica ela deve ter a mesma assinatura que a original.
+Sobrecarga:ela consegui chamar um metodo especifico  dado o tipo de  parametro.

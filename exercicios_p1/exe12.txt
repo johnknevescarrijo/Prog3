@@ -1,0 +1,4 @@
+12)Qual é a vantagem do ArrayList em relação aos vetores (arrays) tradicionais?
+R:o ArrayList e tamanho dinamico em comparação com o array que e estatico,
+ele tambem tem metodos prontos.
+

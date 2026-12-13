@@ -1,0 +1,4 @@
+21)Qual a diferença entre uma classe abstrata e uma classe concreta?
+R:
+classe concreta:Pode ser instanciada diretamente e pode implementar seus proprios metodos.
+classe abstrata:Não pode ser instanciada diretamente subclasses que herda dela deve implementar seus metodos abstratos.

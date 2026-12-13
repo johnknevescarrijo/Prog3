@@ -1,0 +1,8 @@
+28)Como funciona a hierarquia da classe Throwable? Diferencie Checked Exceptions , Unchecked Exceptions (RuntimeException) e erros do tipo Error
+R:
+Throwable e a classe raiz de toda a hierarquia de tratamento de exceções em java.
+Checked Expections: São exceções que obrigatoriamente devem ser tratadas.
+Unchecked Exceptions:São exceções que não precisam ser Obrigatoriamente tradas.
+Error: Normalmente indica problemas graves, geralmente externos a aplicação como no JVM,
+normalmente não devem ser tratados ja que indicam soluções irrecuperaveis.
+

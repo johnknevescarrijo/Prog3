@@ -1,0 +1,4 @@
+16)Diferencie especialização de generalização na hierarquia de herança.
+R:
+especialização: criar subclasses que fazem coisas especificas a patir de uma classe geral
+generalização: abstrair algo que todas as classes conseguem fazer colocando em uma superclasse

@@ -1,0 +1,4 @@
+2)Qual é a diferença entre JDK, JRE e JVM?
+JVM:  Maquina  Vitural que executa o Bitcoders
+JDK: JRE + ferramentas de desenvolvimento
+JRE: JVM + bibliotecas padrão

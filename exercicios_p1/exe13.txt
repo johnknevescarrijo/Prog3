@@ -1,0 +1,3 @@
+13)O que é um construtor e como se aplica a sobrecarga a ele?
+R:construtor inicializa os atributos  do Objeto, sobrecarga e ter mais de um construtor que acontece
+quando tenhos varios construtores com diferentes parametros

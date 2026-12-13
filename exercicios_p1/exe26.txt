@@ -1,0 +1,5 @@
+26)O que é um enum (enumeração) e quando é aconselhado o seu uso?
+R:
+Enum é um tipo que define um conjunto fixo de constantes nomeadas. É aconselhado quando uma variável só pode assumir valores predefinidos e relacionados, trazendo mais segurança e clareza ao código.
+
+

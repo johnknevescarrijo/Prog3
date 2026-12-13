@@ -1,0 +1,5 @@
+29)Diferencie o papel da cláusula throws da instrução throw
+R:
+throws: e uma clausula de assinatura do metodo usada para declarar que aquele metodo pode lançar uma determinada  exceção
+assim transferindo a responsabilidade do tratamento para quem chama o metodo.
+throw: faz o lançamento da exceção.

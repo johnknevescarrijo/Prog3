@@ -1,0 +1,4 @@
+8)Qual é a diferença conceitual entre uma classe e um objeto?
+R:Classe: é o molde/protótipo que define atributos (estado) e métodos (comportamento) que os objetos terão.
+Objeto:é uma instância concreta da classe, criada em tempo de execução.
+Ele tem estado próprio e pode executar os comportamentos definidos pela classe.

@@ -1,0 +1,10 @@
+Explique a função da Java Virtual Machine (JVM) na plataforma Java,
+destacando como o conceito de máquina virtual proporciona a independência em relação
+ao hardware.
+
+R: A JVM (Java Virtual Machine) é responsável por interpretar e executar os bytecodes (gerados após a compilação do código).
+ Ela garante a independência de hardware porque atua como uma camada intermediária entre o programa e o sistema operacional
+: o código é compilado uma única vez e a JVM traduz as instruções para a máquina específica, 
+permitindo rodar o mesmo programa em Windows, Linux ou macOS, desde que haja uma JVM instalada para aquele sistema.
+
+

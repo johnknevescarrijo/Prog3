@@ -1,0 +1,4 @@
+27)O que são exceções em Java e qual a importância do seu tratamento?
+R:
+exceções são eventos que alteram o fluxo normal do programa 
+fazendo tratamentos de exceções e possivel capturar esses errose evitar falhas abruptas.

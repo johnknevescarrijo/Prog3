@@ -1,0 +1,6 @@
+3)Qual é a função do compilador (javac) e do interpretador (java)?
+
+R:O javac compila o código-fonte .java para bytecode .class O comando java inicia a JVM, que carrega e executa
+esse bytecode, interpretando-o e/ou compilando-o dinamicamente com JIT para código de máquina.
+
+

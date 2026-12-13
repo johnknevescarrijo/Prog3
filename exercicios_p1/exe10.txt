@@ -1,0 +1,4 @@
+10)O que são e como funcionam os atributos e métodos estáticos (static)?
+R:atributos estaticos são aqueles que pertecem a classe não a objetos/instancias
+metodos estaticos pertecem a classe pode ser chamado sem criar instancias não podem ser
+acessado por outros membros estaticos. 

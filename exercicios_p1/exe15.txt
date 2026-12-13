@@ -1,0 +1,5 @@
+15)O que é o encapsulamento e qual a função dos modificadores public ,private e protected?
+R:encapsulamente seria a criação de atributos da classe e esconder detalhes internos assim protegendo os dados e permitindo acesso controlado
+public: são atributos que podem ser acessados por todos
+protected:podem ser acessado pela propria classe e por classe-filhas
+private: so pode ser acessado pela propria classe.

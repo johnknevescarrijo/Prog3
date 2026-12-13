@@ -1,0 +1,4 @@
+4)Qual a função do bloco finally em uma estrutura de tratamento de erros?
+R:
+
+finally e usado para garantir a execução do bloco de limpeza.

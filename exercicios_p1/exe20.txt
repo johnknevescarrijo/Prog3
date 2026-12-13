@@ -1,0 +1,4 @@
+20)Qual é o papel da classe Object em Java e quais comportamentos são definidos por toString() ,getClass() e equals()?
+R:
+Object e a raiz de toda a hierarquia de classes em Java, toString() retorna uma representação textual do objeto , getClass() retorna o obejeto da classe,
+equals() compara o conteudo de duas variaveis.

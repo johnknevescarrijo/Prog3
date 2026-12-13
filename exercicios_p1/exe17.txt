@@ -1,0 +1,2 @@
+17)Qual é a regra referente a construtores em subclasses ao herdar de uma superclasse?
+R: a subclasse deve garantir que o construtor da superclasse seja chamado.

@@ -1,0 +1,2 @@
+9)Qual a finalidade de se utilizar pacotes (packages) no desenvolvimento em Java?
+R:Pacotes servem para organizar, nomear sem conflitos, controlar acesso e modularizar classes e interfaces.

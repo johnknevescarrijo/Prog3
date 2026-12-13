@@ -1,0 +1,6 @@
+24)O que é uma interface em Java e quais são as regras para seus métodos e atributos?
+R:
+interface e um contrato de comportamento, seus metodos abstratos são publicos e devem ser implementados pelas classes concretas
+, seus atributos são constantes publicas 
+
+

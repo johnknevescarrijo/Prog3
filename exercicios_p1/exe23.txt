@@ -1,0 +1,4 @@
+23)Por que a linguagem Java não suporta herança múltipla direta entre classes?
+R:
+Java  não suporta herança multipla  para evitar o problema do diamante
+e a ambiguidade e complexidade  que ele gera.

@@ -1,0 +1,5 @@
+18)Explique o conceito de polimorfismo e como ele facilita a extensibilidade do sistema
+R:
+ele permite que objetos de classes diferentes respodam a mesma chamada de metodo de maneiras especificas
+Baseando em conceitos como herança,sobrescrita,sobrecarga, ele facilita na extensibilidade do sistema ja
+que permite adicionar novas classes sem precisar mudar o codigo que depende da superclasse/interface 

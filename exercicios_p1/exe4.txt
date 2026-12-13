@@ -1,0 +1,2 @@
+4)Como variáveis e constantes são declaradas em Java?
+R: final tipo nome = valor

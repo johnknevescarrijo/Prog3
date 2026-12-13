@@ -1,0 +1,5 @@
+25)Como as interfaces resolvem a limitação da herança múltipla e promovem o desacoplamento do código?
+R:
+Interfaces permite que uma classe implemente varias interfaces assim fornecendo um tipo de herança multipla do tipo contrato 
+promove o desacomplamento porque a codigo passa a depender da interface(abstração) não de classes concretas
+isso permite trocar a implementação facilmente. 

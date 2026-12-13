@@ -1,0 +1,4 @@
+7) Na visão da Orientação a Objetos, o que significam os conceitos de estado, comportamento e unicidade de um objeto?
+R:estado:é o conjunto de atributos e seus valores em um determinado momento
+comportamente:é o conjunto de métodos/operações que o objeto pode executar
+unicidade: é a propriedade que faz cada objeto ser único e distinto dos demais, mesmo que outro objeto tenha o mesmo estado e o mesmo comportamento.

@@ -1,0 +1,3 @@
+22)O que caracteriza um método abstrato e qual a obrigação de uma subclasse concreta ao herdá-lo?
+R:
+o metodo abstrato e um metodo que e de uma classe abstrata ou seja uma declaração sem corpo, a subclasse deve obrigatoriamente  implementalo.

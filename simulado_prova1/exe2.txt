@@ -1,0 +1,16 @@
+Defina o conceito de encapsulamento em Orientação a Objetos.
+Explique a diferença prática de visibilidade e acesso entre os qualificadores public, private e
+protected.
+
+R:O **encapsulamento** é a técnica orientada a objetos utilizada para **restringir o acesso direto ao estado interno (atributos) e métodos de um objeto**,
+ ocultando seus detalhes de implementação. Em vez de manipular as variáveis diretamente, as interações com o objeto devem ocorrer de forma controlada
+ por meio de seus métodos (como *getters* e *setters*)
+
+public:Oferece visibilidade total. O membro pode ser acessado e modificado por **qualquer classe do sistema**, 
+independentemente do pacote ou da hierarquia de herança.
+
+private:É o nível máximo de restrição. O membro só pode ser acessado e modificado 
+**exclusivamente dentro da própria classe** onde foi declarado
+
+protected:Permite o acesso pela **própria classe**, por suas **subclasses** (herança) e 
+por **qualquer outra classe pertencente ao mesmo pacote**

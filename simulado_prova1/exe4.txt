@@ -1,0 +1,13 @@
+Explique por que a linguagem Java não suporta herança múltipla
+direta entre classes. Em seguida, descreva como o uso de interfaces resolve essa limitação,
+garantindo o desacoplamento do código.
+
+R: A linguagem Java não implementa herança múltipla direta entre classes por **opção de projeto**, com o objetivo de evitar ambiguidades,
+conflitos e "situações inusitadas" no código (como o famoso *problema do diamante*, em que duas superclasses possuem implementações para um mesmo método
+Se uma classe pudesse herdar diretamente de várias superclasses concretas ou abstratas, o compilador não saberia qual implementação de método deveria utilizar.
+Um exemplo citado nas fontes é o caso de um `Triatleta`, que precisaria reunir características de `Nadador`, `Corredor` e `Ciclista`
+Uma **interface** consiste em um conjunto de declarações de métodos públicos e abstratos, **sem apresentar as implementações** desses métodos
+Embora uma classe em Java só possa herdar diretamente de uma única superclasse (usando `extends`), ela pode **implementar múltiplas interfaces** (usando `implements`)
+O uso de interfaces fornece um contexto menos acoplado e mais simplificado de programação
+Quando o código é projetado baseado em interfaces, as partes do sistema conversam apenas
+com o **contrato** (a interface) e não com uma implementação concreta específica

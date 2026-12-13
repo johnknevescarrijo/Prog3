@@ -1,0 +1,2 @@
+14)Qual é o método destrutor padrão em Java e quando ele atua?
+R:Java não tem um Metodo destrutor padrão  

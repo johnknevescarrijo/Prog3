@@ -1,0 +1,8 @@
+1)O que é a JVM (Java Virtual Machine) e qual é o seu papel no ecossistema Java?
+R: A JVM (Java Virtual Machine) é a máquina virtual que executa bytecode Java.
+O javac compila arquivos .java em bytecode (.class), não em binário nativo. A JVM carrega, verifica, interpreta e, quando necessário, compila esse bytecode para código de máquina com JIT.
+Ela também gerencia memória, garbage collection e threads.
+Como existe uma JVM para cada sistema operacional,
+o mesmo bytecode pode rodar em Windows, Linux, macOS etc. Seu papel no ecossistema Java é ser o ambiente de execução central, abstraindo o SO e garantindo a portabilidade do Java.
+
+

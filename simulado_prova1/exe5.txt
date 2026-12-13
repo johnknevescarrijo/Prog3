@@ -1,0 +1,16 @@
+(Discursiva): Explique a hierarquia da classe Throwable em Java, diferenciando
+Checked Exceptions de Unchecked Exceptions (RuntimeException) e erros do tipo Error.
+Qual é o papel da cláusula finally em um bloco de tratamento de exceções?
+
+R:A classe Throwable é a superclasse ancestral na hierarquia de tratamento de erros em Java, herdando diretamente de `Object`.
+Ela se divide em dois ramos principais: Exception e Error
+**Checked Exceptions** **(Exceções Explícitas / Verificadas):** São subclasses de `Exception` (excluindo as que herdam de `RuntimeException`) que indicam problemas
+fora do controle direto do programa. O compilador **exige obrigatoriamente** que o desenvolvedor as trate usando blocos `try-catch` ou declare sua propagação na assinatura do
+método com a cláusula `throws`
+**Unchecked Exceptions** **/** **RuntimeException** **(Exceções Implícitas / Não Verificadas):** Compreendem a classe `RuntimeException` e suas subclasses.
+Geralmente são provocadas por **defeitos na lógica do código ou falhas do programa** (como `NullPointerException` e `ArithmeticException`).
+Não necessitam de tratamento ou declaração explícita para que o código seja compilado.
+Error: Indica problemas graves no ambiente de execução da máquina virtual (JVM) ou falta de recursos do sistema.
+Essas situações tornam a continuação da execução do programa impossível, e o código não deve tentar capturar ou lidar com elas.
+A cláusula **finally** é um bloco opcional colocado após o bloco `try` ou o último bloco `catch`. O seu papel principal é **garantir a execução incondicional de um trecho de código**,
+ou seja, ele é **executado obrigatoriamente**, quer uma exceção tenha sido lançada ou não. Por esse motivo, é comumente utilizado para rotinas de limpeza e encerramento seguro de operações.
